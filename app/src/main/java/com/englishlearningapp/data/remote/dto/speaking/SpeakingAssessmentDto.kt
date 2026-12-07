@@ -26,15 +26,23 @@ data class SpeakingResultDto(
 
 data class PronunciationScoreDto(
     @SerializedName("score") val score: Double? = null,
-    @SerializedName("differences") val differences: PronunciationDifferencesDto? = null
+    @SerializedName("differences") val differences: PronunciationDifferencesDto? = null,
+    @SerializedName("learning_suggestions") val learningSuggestions: List<String>? = null
 )
 
 data class PronunciationDifferencesDto(
-    @SerializedName("errors") val errors: List<PronunciationWordErrorDto> = emptyList()
+    @SerializedName("errors") val errors: List<PronunciationWordErrorDto> = emptyList(),
+    @SerializedName("expected_phonemes") val expectedPhonemes: List<String> = emptyList(),
+    @SerializedName("transcribed_phonemes") val transcribedPhonemes: List<String> = emptyList()
 )
 
 data class PronunciationWordErrorDto(
     @SerializedName("word") val word: String? = null,
+    @SerializedName("heard_word") val heardWord: String? = null,
     @SerializedName("expected") val expected: String? = null,
-    @SerializedName("actual") val actual: String? = null
+    @SerializedName("actual") val actual: String? = null,
+    @SerializedName("expected_ipa") val expectedIpa: String? = null,
+    @SerializedName("heard_ipa") val heardIpa: String? = null,
+    @SerializedName("guidance") val guidance: String? = null,
+    @SerializedName("sound_tips") val soundTips: List<String>? = null
 )

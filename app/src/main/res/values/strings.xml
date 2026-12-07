@@ -14,6 +14,13 @@
     <string name="speaking_score">Pronunciation score: %1$d / 100</string>
     <string name="speaking_transcript">We heard: %1$s</string>
     <string name="speaking_words_to_practice">Words to practice</string>
+    <string name="speaking_ipa_note">IPA is shown between /slashes/. The ˈ mark appears immediately before the stressed syllable.</string>
+    <string name="speaking_correct_ipa">Correct IPA: %1$s</string>
+    <string name="speaking_heard_ipa">Your sound: %1$s</string>
+    <string name="speaking_recognized_word">Recognized as: %1$s</string>
+    <string name="speaking_learning_suggestions">Study suggestions</string>
+    <string name="speaking_suggestion_item">• %1$s</string>
+    <string name="speaking_sound_tip">• %1$s</string>
     <string name="speaking_word_error">%1$s: expected %2$s, heard %3$s</string>
     <string name="speaking_failed">Scoring failed (%1$s). Please try again.</string>
     <string name="speaking_pending">Assessment status: %1$s</string>

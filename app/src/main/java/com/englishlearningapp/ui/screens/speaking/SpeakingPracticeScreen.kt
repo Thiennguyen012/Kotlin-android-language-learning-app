@@ -255,22 +255,12 @@ fun SpeakingPracticeScreen(
                                 assessment.transcript?.let { transcript ->
                                     Text(stringResource(R.string.speaking_transcript, transcript))
                                 }
-                                val errors = assessment.result?.textScore?.differences?.errors.orEmpty()
-                                if (errors.isNotEmpty()) {
-                                    Text(
-                                        text = stringResource(R.string.speaking_words_to_practice),
-                                        fontWeight = FontWeight.SemiBold
+                                assessment.result?.textScore?.let { pronunciationScore ->
+                                    PronunciationFeedback(
+                                        score = pronunciationScore,
+                                        referenceText = assessment.referenceText,
+                                        transcript = assessment.transcript
                                     )
-                                    errors.forEach { error ->
-                                        Text(
-                                            stringResource(
-                                                R.string.speaking_word_error,
-                                                error.word.orEmpty(),
-                                                error.expected.orEmpty(),
-                                                error.actual.orEmpty()
-                                            )
-                                        )
-                                    }
                                 }
                             }
                         }
