@@ -1,19 +1,15 @@
 <?xml version="1.0" encoding="utf-8"?><!--
-   Sample data extraction rules file; uncomment and customize as necessary.
+   Quy tắc sao lưu cho Android 12+ (API 31+).
+   Tệp token đã mã hóa không được sao lưu lên đám mây hay chuyển sang thiết bị khác:
+   khóa giải mã nằm trong Android Keystore của máy cũ nên bản sao cũng vô dụng,
+   và loại trừ hẳn tệp này để token không rời khỏi thiết bị.
    See https://developer.android.com/about/versions/12/backup-restore#xml-changes
-   for details.
 -->
 <data-extraction-rules>
     <cloud-backup>
-        <!-- TODO: Use <include> and <exclude> to control what is backed up.
-        <include .../>
-        <exclude .../>
-        -->
+        <exclude domain="file" path="datastore/auth_prefs.preferences_pb" />
     </cloud-backup>
-    <!--
     <device-transfer>
-        <include .../>
-        <exclude .../>
+        <exclude domain="file" path="datastore/auth_prefs.preferences_pb" />
     </device-transfer>
-    -->
 </data-extraction-rules>

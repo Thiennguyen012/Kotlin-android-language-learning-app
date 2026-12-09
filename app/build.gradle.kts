@@ -12,6 +12,28 @@ if (localPropertiesFile.exists()) {
     localProperties.load(localPropertiesFile.inputStream())
 }
 
+// URL backend cho bản release: lấy từ local.properties, -PRELEASE_API_BASE_URL=... hoặc biến môi trường.
+val releaseApiBaseUrl: String = (
+    localProperties.getProperty("RELEASE_API_BASE_URL")
+        ?: providers.gradleProperty("RELEASE_API_BASE_URL").orNull
+        ?: providers.environmentVariable("RELEASE_API_BASE_URL").orNull
+        ?: ""
+    ).trim()
+
+// Chỉ kiểm tra khi thực sự build release, để không làm hỏng build debug khi chưa cấu hình.
+val isReleaseBuildRequested = gradle.startParameter.taskNames.any {
+    it.contains("Release", ignoreCase = true)
+}
+if (isReleaseBuildRequested) {
+    require(releaseApiBaseUrl.startsWith("https://")) {
+        "RELEASE_API_BASE_URL phải là URL HTTPS (hiện tại: '$releaseApiBaseUrl'). " +
+            "Khai báo trong local.properties, ví dụ: RELEASE_API_BASE_URL=https://api.example.com/"
+    }
+    require(releaseApiBaseUrl.endsWith("/")) {
+        "RELEASE_API_BASE_URL phải kết thúc bằng '/' (Retrofit yêu cầu)."
+    }
+}
+
 android {
     namespace = "com.englishlearningapp"
     compileSdk = 37
@@ -35,6 +57,8 @@ android {
 
     buildTypes {
         release {
+            // Bản release dùng URL riêng và BẮT BUỘC là HTTPS (kiểm tra ở đầu file).
+            buildConfigField("String", "API_BASE_URL", "\"$releaseApiBaseUrl\"")
             isMinifyEnabled = false
             proguardFiles(
                 getDefaultProguardFile("proguard-android-optimize.txt"),
@@ -93,4 +117,12 @@ dependencies {
     androidTestImplementation(libs.androidx.junit)
     debugImplementation(libs.androidx.compose.ui.test.manifest)
     debugImplementation(libs.androidx.compose.ui.tooling)
+}
+
+// In tên từng test case và kết quả ra console khi chạy unit test.
+tasks.withType<Test>().configureEach {
+    testLogging {
+        events("passed", "skipped", "failed")
+        showStandardStreams = false
+    }
 }

@@ -3,6 +3,7 @@ package com.englishlearningapp.core.network
 import com.google.gson.Gson
 import com.englishlearningapp.BuildConfig
 import com.englishlearningapp.core.session.TokenManager
+import okhttp3.ConnectionSpec
 import okhttp3.OkHttpClient
 import okhttp3.logging.HttpLoggingInterceptor
 import retrofit2.Retrofit
@@ -25,7 +26,17 @@ object RetrofitClient {
         val authInterceptor = AuthInterceptor(tokenManager)
         val tokenAuthenticator = TokenAuthenticator(BASE_URL, tokenManager, gson)
 
+        // Release: chặn cả ở tầng OkHttp, chỉ cho phép kết nối TLS (MODERN_TLS = TLS 1.2+, không có CLEARTEXT).
+        // Debug: giữ mặc định của OkHttp (có CLEARTEXT) để gọi được Laravel local qua HTTP.
+        val connectionSpecs = if (BuildConfig.DEBUG) {
+            listOf(ConnectionSpec.MODERN_TLS, ConnectionSpec.CLEARTEXT)
+        } else {
+            check(BASE_URL.startsWith("https://")) { "Release build must use an HTTPS API_BASE_URL." }
+            listOf(ConnectionSpec.MODERN_TLS)
+        }
+
         val okHttpClient = OkHttpClient.Builder()
+            .connectionSpecs(connectionSpecs)
             .addInterceptor(authInterceptor)
             .addInterceptor(loggingInterceptor)
             .authenticator(tokenAuthenticator)

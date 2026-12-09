@@ -1,4 +1,14 @@
 <?xml version="1.0" encoding="utf-8"?>
+<!--
+    Cấu hình mạng cho bản RELEASE (và mọi build type không có bản override riêng).
+    - Chặn hoàn toàn cleartext HTTP: mọi request phải đi qua HTTPS/TLS.
+    - Chỉ tin CA hệ thống, không tin CA do người dùng cài (chống MITM qua proxy cài cert).
+    Bản debug dùng file override trong app/src/debug/res/xml/network_security_config.xml.
+-->
 <network-security-config>
-    <base-config cleartextTrafficPermitted="true" />
+    <base-config cleartextTrafficPermitted="false">
+        <trust-anchors>
+            <certificates src="system" />
+        </trust-anchors>
+    </base-config>
 </network-security-config>

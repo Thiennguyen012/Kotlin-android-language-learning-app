@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+    Cấu hình mạng CHỈ cho bản DEBUG (ghi đè file trong src/main).
+    - Cho phép cleartext HTTP để gọi Laravel local (10.0.2.2, localhost, IP LAN khi chạy máy thật).
+    - Tin thêm CA do người dùng cài để debug qua proxy (Charles, mitmproxy...).
+    File này không được đóng gói vào bản release.
+-->
+<network-security-config>
+    <base-config cleartextTrafficPermitted="true">
+        <trust-anchors>
+            <certificates src="system" />
+            <certificates src="user" />
+        </trust-anchors>
+    </base-config>
+</network-security-config>
